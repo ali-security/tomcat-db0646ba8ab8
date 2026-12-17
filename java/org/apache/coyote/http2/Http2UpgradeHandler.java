@@ -628,6 +628,9 @@ public class Http2UpgradeHandler extends AbstractStream implements InternalHttpU
                     Integer.toString(se.getStreamId()), se.getError(), se.getMessage()));
         }
 
+        // Treat a sent reset like a received reset and increment the overhead count
+        increaseOverheadCount(FrameType.RST, getOverheadResetFactor());
+
         // Write a RST frame
         byte[] rstFrame = new byte[13];
         // Length
